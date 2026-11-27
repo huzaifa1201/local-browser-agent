@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+/dist/
+/build/
+
+# Node / Frontend
+dashboard/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Large Media & Recordings (keep directories via .gitkeep)
+storage/recordings/*.webm
+storage/recordings/*.mp4
+storage/recordings/*.png
+storage/recordings/snapshots/*.png
+storage/downloads/*
+!storage/downloads/.gitkeep
+!storage/recordings/.gitkeep
+!storage/recordings/snapshots/.gitkeep
+
+# Allow pre-built dashboard distribution
+!dashboard/dist/**
+
+# Logs & Environment
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
