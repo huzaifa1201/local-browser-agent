@@ -84,6 +84,23 @@ async def browser_screenshot(name: str = "screenshot") -> str:
     return f"Screenshot saved to: {path}"
 
 @mcp.tool()
+async def browser_narrate(text: str, voice_sample: Optional[str] = None) -> str:
+    """
+    Generates an AI voice narration of browser actions using cloned voice.
+    
+    Args:
+        text: The text the AI agent should speak.
+        voice_sample: Optional path to a 3-10s .wav audio file of the target voice to clone.
+    """
+    try:
+        from core.voice_cloner import voice_cloner
+        ref = voice_sample or "my_voice.wav"
+        output_file = voice_cloner.clone_voice(text=text, reference_audio=ref)
+        return f"Voice narration generated successfully: {output_file}"
+    except Exception as e:
+        return f"Voice cloning note: {str(e)}"
+
+@mcp.tool()
 async def browser_close() -> str:
     """
     Closes the current browser session and finalizes video recording if enabled.
