@@ -19,6 +19,7 @@ yarn-error.log*
 storage/recordings/*.webm
 storage/recordings/*.mp4
 storage/recordings/*.png
+storage/recordings/reference_voice.wav
 storage/recordings/snapshots/*.png
 storage/downloads/*
 !storage/downloads/.gitkeep
